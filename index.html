@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Movie Explorer helps families discover movies for everyone.">
+  <meta name="author" content="Bruna Beck">
+
+  <title>Movie Explorer | Discover Your Next Movie</title>
+
+  <script type="module" src="js/main.js"></script>
+
+  <meta property="og:title" content="Movie Explorer">
+  <meta property="og:description" content="Discover your next family movie.">
+  <meta property="og:image" content="images/logo.jpg">
+  <meta property="og:url" content="">
+ 
+ <link rel="stylesheet" href="css/styles.css">
+ <link rel="icon" type="image/jpg" href="images/logo.jpg">
+
+</head>
+<body>
+    <div id="header"></div> <!--Header to be loaded with AJAX-->
+   <main>
+    <section class="hero">
+      <h2>Family Movie Night Starts Here!</h2>
+      <p>
+        Find the perfect movie for your family.
+        Fun movies, happy memories!
+      </p>
+      <a href="#movies" class="button">Explore Movies</a>
+    </section>
+    <section class="age-selection">
+        
+        <h2>Who Is Watching Today?</h2>
+        <form id="age-form">
+        <label for="child-age">Select age:</label>
+        <select id="child-age" name="child-age">
+          <option value="">Choose an age</option>
+          <option value="3">3-5 years</option>
+          <option value="6">6-8 years</option>
+          <option value="9">9-12 years</option>
+          <option value="13">13-15 years</option>
+          <option value="16">16+ years</option>
+        </select>
+         <button type="submit">Find Movie</button>
+        </form>
+      
+    <section class="movie-search" id="movies">
+        <h2>Find Your Next Movie</h2>
+        <form id="search-form">
+            <label for="search-input">Search by movie title:</label>
+            <input type="search" id="search-input" placeholder="Enter Movie Title..." required>
+            <button type="submit">Search Movies</button>
+        </form>
+        <p id="search-message" aria-alive="polite"></p>
+    </section>
+     <section class="categories">
+
+      <h2>Explore Movie Categories</h2>
+
+      <div class="category-list">
+
+        <button class="category-btn" data-genre="16">
+          Animation
+        </button>
+
+        <button class="category-btn" data-genre="35">
+          Comedy
+        </button>
+
+        <button class="category-btn" data-genre="12">
+          Adventure
+        </button>
+
+        <button class="category-btn" data-genre="14">
+          Fantasy
+        </button>
+
+        <button class="category-btn" data-genre="10751">
+          Family
+        </button>
+
+      </div>
+
+    </section>
+
+    </main>
+
+    <div id="footer"></div> <!--Footer to be loaded with AJAX-->
+</body>
+</html>

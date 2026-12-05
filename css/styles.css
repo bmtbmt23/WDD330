@@ -1,0 +1,237 @@
+
+:root {
+  --background: #ffffff;
+  --dark-olive: #423B0B;
+  --olive-charcoal: #474935;
+  --soft-sage: #98CBB4;
+  --muted-teal: #7BA098;
+  --mint-green: #B5FED9;
+  --light-sage: #F0F8F4;
+  --white: #ffffff;
+
+  --transition: all 0.3s ease;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--background);
+  color: var(--dark-olive);
+  line-height: 1.6;
+}
+
+h1,h2{
+  color: var(--dark-olive);
+  line-height: 1.3;
+}
+
+section {
+  padding: 3rem 1.5rem;
+}
+
+/*HEADER AND NAVIGATION */
+header {
+  background-color: var(--dark-olive);
+  color: var(--white);
+  padding: 1.5rem;
+  text-align: center;
+  animation: slideDown 0.8s ease;
+}
+
+header h1 {
+  color: var(--white);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+header p {
+  color: var(--mint-green);
+}
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.5rem;
+  transition: var(--transition);
+}
+
+nav a:hover {
+  color: var(--mint-green);
+  transform: translateY(-3px);
+}
+
+/*BUTTONS */
+
+button,
+.button {
+  display: inline-block;
+  background-color: var(--soft-sage);
+  color: var(--dark-olive);
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+button:hover,
+.button:hover {
+  background-color: var(--muted-teal);
+  color: var(--white);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(66, 59, 11, 0.2);
+}
+
+button:active,
+.button:active {
+  transform: scale(0.97);
+}
+
+/*AGE SELECTION */
+
+.age-selection {
+  text-align: center;
+  background-color: var(--white);
+}
+
+.age-selection h2 {
+  margin-bottom: 1.5rem;
+}
+
+form {
+  margin: 1rem auto;
+  max-width: 500px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border: 2px solid var(--soft-sage);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--muted-teal);
+  box-shadow: 0 0 0 3px rgba(123, 160, 152, 0.2);
+}
+
+/*MOVIE CATEGORIES */
+
+.categories {
+  text-align: center;
+  background-color: var(--white);
+}
+
+.categories h2 {
+  margin-bottom: 2rem;
+}
+
+.category-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.category-btn {
+  min-width: 120px;
+  background-color: var(--soft-sage);
+  transition: var(--transition);
+}
+
+.category-btn:hover {
+  background-color: var(--dark-olive);
+  color: var(--white);
+  transform: scale(1.08);
+}
+
+/*FOOTER */
+
+footer {
+  background-color: var(--dark-olive);
+  color: var(--white);
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+footer h2 {
+  color: var(--mint-green);
+  margin-bottom: 0.5rem;
+}
+
+footer p {
+  margin: 0.5rem 0;
+}
+
+/*ANIMATIONS */
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media screen and (min-width: 768px) {
+  header h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero h2 {
+    font-size: 3rem;
+  }
+
+  section {
+    padding: 4rem 3rem;
+  }
+
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  form label {
+    width: 100%;
+  }
+
+  form input,
+  form select {
+    flex: 1;
+    min-width: 200px;
+  }
+}
