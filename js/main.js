@@ -21,7 +21,7 @@ async function loadHTML(elementID, file){
     }
 }
 
-// To AJX load websites
+// To AJAX load websites
 async function initializePage(){
     await loadHTML("header", "ajax/header.html");
     await loadHTML("footer", "ajax/footer.html");
@@ -30,3 +30,32 @@ async function initializePage(){
     loadFavorites();
 }
 initializePage();
+
+/* To Import Movies Functions */
+import {
+    getMovies,
+    searchMovies,
+    getMoviesByGenre,
+    TMDB_IMAGE_URL
+} from "./api.js";
+
+import {
+    getFavorites,
+    saveFavorite,
+    removeFavorite
+} from "./apikey.js";
+
+const movieContainer = document.querySelector("#movie-container");
+const searchForm = document.querySelector("#search-form");
+const searchInput = document.querySelector("#search-input");
+const searchMessage = document.querySelector("#search-message");
+const categoryButtons = document.querySelectorAll(".category-btn");
+const favoritesContainer = document.querySelector("#favorites-container");
+
+function displayMovies(movies) {
+    movieContainer.innerHTML = "";
+    if (movies.length === 0) {
+        movieContainer.textContent = "No movies found.";
+        return;
+    } 
+}
