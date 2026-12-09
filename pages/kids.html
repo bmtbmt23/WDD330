@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Movie Explorer, and review your child movies.">
+  <meta name="author" content="Bruna Beck">
+
+  <title> Favorite Movies | Movie Explorer</title>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/site.js"></script>
+   <script type="module" src="js/kids.js"></script>
+
+  <meta property="og:title" content="Movie Explorer">
+  <meta property="og:description" content="Movie Explorer favorite page.">
+  <meta property="og:image" content="images/logo.jpg">
+  <meta property="og:url" content="">
+ 
+ <link rel="stylesheet" href="css/styles.css">
+ <link rel="stylesheet" href="css/small.css">
+  <link rel="stylesheet" href="css/large.css">
+
+   <link rel="icon" type="image/jpg" href="images/logo.jpg">
+
+</head>
+<body>
+  <div id="header"></div>
+  <main>
+    
+    <section class="hero">
+      <h2>Movies for Kids! 🎈</h2>
+      <a href="#kids-movies" class="button">
+        Explore Kids Movies
+      </a>
+    </section>
+     <h2>Fun Movies for Kids 🍿</h2>
+
+    <section class="categories">
+      
+       <h3>Choose a category</h3> 
+      <div class="category-list">
+        <button class="category-btn" data-genre="16">
+          Animation
+        </button>
+        <button class="category-btn" data-genre="12">
+          Adventure
+        </button>
+        <button class="category-btn" data-genre="14">
+          Fantasy
+        </button>
+        <button class="category-btn" data-genre="10751">
+          Family
+        </button>
+        </div>
+    </section>
+
+    <section class="movies-section" id="kids-movies">
+      <div id="kids-movie-container" class="movie-container">
+      </div>
+      <p id="kids-message" aria-live="polite"></p>
+    </section>
+    <section class="age-selection">
+      <h2>A Note for Parents 📝</h2>
+      <p>
+        Before choosing a movie, check the movie rating and content to make sure it is
+        appropriate for your child.
+      </p>
+    </section>
+  </main>
+  <div id="footer"></div>
+</body>
+</html>
