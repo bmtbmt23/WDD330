@@ -1,37 +1,3 @@
-//To load Time and Date
-let d = new Date();
-document.getElementById("currentYear").innerHTML = `&copy;${d.getFullYear()} Bruna Beck`;
-document.getElementById("lastModified").textContent = `lastModified: ${document.lastModified}`;
-
-//To import and search Movies
-import {getMovies, searchMovies} from ".api.js";
-
-//To AJAX load header and footer 
-async function loadHTML(elementID, file){
-    try{
-        const responde = await fetch(file);
-
-        if(!responde.ok){
-            throw new Error("Unable to load" + file);
-        }
-        const html = await Response.text();
-        document.querySelector(`#${elementId}`).innerHTML = html;
-    }catch (error){
-        console.error(error);
-    }
-}
-
-// To AJAX load websites
-async function initializePage(){
-    await loadHTML("header", "ajax/header.html");
-    await loadHTML("footer", "ajax/footer.html");
-
-    getMovies(displayMovies);
-    loadFavorites();
-}
-initializePage();
-
-/* To Import Movies Functions */
 import {
     getMovies,
     searchMovies,
@@ -39,23 +5,98 @@ import {
     TMDB_IMAGE_URL
 } from "./api.js";
 
-import {
-    getFavorites,
-    saveFavorite,
-    removeFavorite
-} from "./apikey.js";
-
+// to select HTML from index.html
 const movieContainer = document.querySelector("#movie-container");
+const searchMessage = document.querySelector("#search-message");
 const searchForm = document.querySelector("#search-form");
 const searchInput = document.querySelector("#search-input");
-const searchMessage = document.querySelector("#search-message");
 const categoryButtons = document.querySelectorAll(".category-btn");
-const favoritesContainer = document.querySelector("#favorites-container");
+
 
 function displayMovies(movies) {
     movieContainer.innerHTML = "";
     if (movies.length === 0) {
         movieContainer.textContent = "No movies found.";
         return;
-    } 
+    }
+    searchMessage.textContent = "";
+    movies.forEach(movie => {
+
+        const card = document.createElement("div");
+        card.classList.add("movie-card");
+
+        card.innerHTML = `
+            <img src="${movie.poster_path
+                ? TMDB_IMAGE_URL + movie.poster_path
+                : "images/no-poster.jpg"}"
+                alt="${movie.title}">
+
+            <h3>${movie.title}</h3>
+
+            <p>${movie.overview || "No description available."}</p>
+
+            <p>Release: ${movie.release_date || "N/A"}</p>
+
+            <p>Rating: ${movie.vote_average?.toFixed(1) || "N/A"}</p>
+        `;
+
+        movieContainer.appendChild(card);
+    });
 }
+
+// To load movies
+searchMessage.textContent = "Loading movies...";
+getMovies(displayMovies);
+
+
+// To search movies using callback
+searchForm.addEventListener("submit", event => {
+
+    event.preventDefault();
+    const search = searchInput.value.trim();
+    if (search) {
+        searchMessage.textContent = "Searching movies...";
+        searchMovies(search, displayMovies);
+    }
+});
+
+// Search movies by category
+categoryButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        searchMessage.textContent = "Loading movies...";
+        getMoviesByGenre(button.dataset.genre, displayMovies);
+    });
+});
+
+// Load HTML using AJAX
+async function loadHTML(elementID, file) {
+
+    try {
+        const response = await fetch(file);
+
+        if (!response.ok) {
+            throw new Error("Unable to load " + file);
+        }
+
+        const html = await response.text(); 
+        document.querySelector(`#${elementID}`).innerHTML = html;
+
+        if (elementID === "footer") {
+            let d = new Date();
+            document.getElementById("currentYear").innerHTML =
+                `&copy;${d.getFullYear()} Bruna Beck`;
+            document.getElementById("lastModified").textContent =
+                `Last Modified: ${document.lastModified}`;
+        }
+
+    } catch (error) {
+        console.error("AJAX loading error:", error);
+    }
+}
+
+// Load header and footer
+async function initializePage() {
+    await loadHTML("header", "ajax/header.html");
+    await loadHTML("footer", "ajax/footer.html");
+}
+initializePage();

@@ -22,7 +22,7 @@ function displayMovies(movies){
     movies.forEach(movie => {
         //To create a new HTML card for the movie
         const card = document.createElement("div");
-        card.classList.add("movie-car");
+        card.classList.add("movie-card");
 
         card.innerHTML = `
             <img src="${movie.poster_path ? TMDB_IMAGE_URL + movie.poster_path : "images/no-poster.jpg"}"
@@ -41,10 +41,12 @@ function displayMovies(movies){
 
     });
 }
+message.textContent = "Loading Movies...";
 getMovies(displayMovies); 
 
 document.querySelectorAll(".category-btn").forEach(button => {
     button.addEventListener("click", () => {
+        message.textContent = "Loading Movies...";
         getMoviesByGenre(button.dataset.genre, displayMovies);
     });
 });
@@ -53,6 +55,7 @@ document.querySelector("#kids-search-form").addEventListener("submit", event => 
     event.preventDefault();
     const search = document.querySelector("#kids-search-input").value.trim();
     if (search) {
+        message.textContent = "Searching movies...";
         searchMovies(search, displayMovies);
     }
 
@@ -60,14 +63,27 @@ document.querySelector("#kids-search-form").addEventListener("submit", event => 
 
 // To load header and footer using AJAX 
 function loadHTML(id, file) {
-
     fetch(file)
-        .then(response => response.text())
-        .then(data => {
-            document.querySelector(`#${id}`).innerHTML = data;
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Cannot find " + file);
+            }
+            return response.text();
         })
-        .catch(error => console.log("Error loading page:", error));
- }
+        .then( data => {
+            document.querySelector(`#${id}`).innerHTML = data;
+            if (id === "footer") {
+                document.querySelector("#currentYear").textContent =
+                    `© ${new Date().getFullYear()} Bruna Beck`;
+                document.querySelector("#lastModified").textContent =
+                    `Last Modified: ${document.lastModified}`;
+            }
+        })
+
+        .catch(error => {
+            console.error("AJAX loading error:", error);
+        });
+}
 
 //to load header and footer 
 loadHTML("header", "ajax/header.html");

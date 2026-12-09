@@ -8,8 +8,6 @@
 
   <title> Favorite Movies | Movie Explorer</title>
 
-  <script type="module" src="js/main.js"></script>
-  <script type="module" src="js/site.js"></script>
    <script type="module" src="js/kids.js"></script>
 
   <meta property="og:title" content="Movie Explorer">
@@ -30,35 +28,36 @@
     
     <section class="hero">
       <h2>Movies for Kids! 🎈</h2>
-      <a href="#kids-movies" class="button">
-        Explore Kids Movies
-      </a>
+      <a href="#kids-movies" class="button">Explore Kids Movies</a>
     </section>
+    <section class="movie-search">
+            <h2>Find Your Next Movie 🔎</h2>
+
+            <form id="kids-search-form">
+                <label for="kids-search-input">Search by movie title:</label>
+                <input type="search" id="kids-search-input" placeholder="Enter movie title..." required>
+                <button type="submit">Search Movies</button>
+            </form>
+
+        </section>
+
      <h2>Fun Movies for Kids 🍿</h2>
 
     <section class="categories">
-      
-       <h3>Choose a category</h3> 
+        
+        <h3>Choose a category</h3> 
       <div class="category-list">
-        <button class="category-btn" data-genre="16">
-          Animation
-        </button>
-        <button class="category-btn" data-genre="12">
-          Adventure
-        </button>
-        <button class="category-btn" data-genre="14">
-          Fantasy
-        </button>
-        <button class="category-btn" data-genre="10751">
-          Family
-        </button>
+        <button class="category-btn" data-genre="16">Animation</button>
+        <button class="category-btn" data-genre="12">Adventure</button>
+        <button class="category-btn" data-genre="14">Fantasy</button>
+        <button class="category-btn" data-genre="10751">Family</button>
         </div>
     </section>
 
     <section class="movies-section" id="kids-movies">
-      <div id="kids-movie-container" class="movie-container">
-      </div>
-      <p id="kids-message" aria-live="polite"></p>
+        <h2>Fun Movies 🎬</h2>
+      <p id="kids-message" aria-live="polite">Loading Movies...</p>
+      <div id="kids-movie-container" class="movie-container"></div>
     </section>
     <section class="age-selection">
       <h2>A Note for Parents 📝</h2>
@@ -66,6 +65,12 @@
         Before choosing a movie, check the movie rating and content to make sure it is
         appropriate for your child.
       </p>
+      <a href="parents.html" class="button">
+        Visit Parents Guide
+    </a>
+     <a href="index.html" class="button">
+        Back to Home
+    </a>
     </section>
   </main>
   <div id="footer"></div>
