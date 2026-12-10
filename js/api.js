@@ -2,6 +2,8 @@ import{
     TMDB_API_KEY,
     TMDB_BASE_URL,
     TMDB_IMAGE_URL,
+    OMDB_API_KEY,
+    OMDB_BASE_URL
 } from "./apikey.js";
 
 
@@ -59,3 +61,24 @@ export async function searchMovies(search, callback) {
     }
 }
 export { TMDB_IMAGE_URL };
+
+export async function getOMbMovie(title){
+    try{
+        const response = await fetch(
+            `${OMDB_BASE_URL}?apikey=${OMDB_API_KEY}&t=${encodeURIComponent(title)}`
+        );
+        if (!response.ok){
+            throw new Error("Not able to access OMDb");
+        }
+        const data = await response.json();
+        if (data.Respose === "False"){
+            throw new Error(data.Error);
+        }
+        return data;
+    } catch (error) {
+        console.error("OMDb error:", error);
+        return null;
+    }
+}
+
+export {TMDB_IMAGE_URL};

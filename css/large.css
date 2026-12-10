@@ -1,0 +1,53 @@
+/*large Scream*/
+
+@media screen and (min-width: 768px) {
+
+    .movie-container {
+        justify-content: center;
+        gap: 1.5rem;
+    }
+
+    .movie-card {
+        width: 260px;
+    }
+
+    .movie-card:hover {
+        transform: translateY(-8px) scale(1.03);
+    }
+
+    .category-list {
+        gap: 1.5rem;
+    }
+
+    .hero {
+        padding: 5rem 3rem;
+    }
+
+    .site-footer {
+        padding: 3rem;
+    }
+
+}
+
+/*Small Screen*/
+
+@media screen and (max-width: 600px) {
+
+    nav {
+        gap: 0.5rem;
+    }
+
+    nav a {
+        font-size: 0.9rem;
+    }
+
+    .movie-card {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .category-list button {
+        width: 100%;
+    }
+
+}

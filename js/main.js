@@ -12,15 +12,20 @@ const searchForm = document.querySelector("#search-form");
 const searchInput = document.querySelector("#search-input");
 const categoryButtons = document.querySelectorAll(".category-btn");
 
+// Using array to store movies information from the API 
+let moviesArray = [];
 
 function displayMovies(movies) {
+// To save API results 
+    moviesArray = movies; 
+
     movieContainer.innerHTML = "";
-    if (movies.length === 0) {
+    if (moviesArray.length === 0) {
         movieContainer.textContent = "No movies found.";
         return;
     }
-    searchMessage.textContent = "";
-    movies.forEach(movie => {
+    searchMessage.textContent = `Found ${moviesArray.length} movies.`;
+    moviesArray.forEach(movie => {
 
         const card = document.createElement("div");
         card.classList.add("movie-card");
@@ -38,9 +43,19 @@ function displayMovies(movies) {
             <p>Release: ${movie.release_date || "N/A"}</p>
 
             <p>Rating: ${movie.vote_average?.toFixed(1) || "N/A"}</p>
+
+             <button class="favorite-btn" type="button">
+                🌟 Add to Favorites
+            </button>
         `;
 
         movieContainer.appendChild(card);
+
+        //To save movie to favorites file.
+        card.querySelector(".favorite-btn")
+        .addEventListener("click", () =>  {
+            saveFavorite(movie);
+        });
     });
 }
 
@@ -59,7 +74,6 @@ searchForm.addEventListener("submit", event => {
         searchMovies(search, displayMovies);
     }
 });
-
 // Search movies by category
 categoryButtons.forEach(button => {
     button.addEventListener("click", () => {
@@ -68,35 +82,20 @@ categoryButtons.forEach(button => {
     });
 });
 
-// Load HTML using AJAX
-async function loadHTML(elementID, file) {
 
-    try {
-        const response = await fetch(file);
+const ageForm = document.querySelector("#age-form");
 
-        if (!response.ok) {
-            throw new Error("Unable to load " + file);
-        }
+ageForm.addEventListener("submit", event => {
+    
+    event.preventDefault();
+    const childAge = document.querySelector("#child-age").value;
+    if (childAge) {
 
-        const html = await response.text(); 
-        document.querySelector(`#${elementID}`).innerHTML = html;
+        localStorage.setItem("childAge", childAge);
 
-        if (elementID === "footer") {
-            let d = new Date();
-            document.getElementById("currentYear").innerHTML =
-                `&copy;${d.getFullYear()} Bruna Beck`;
-            document.getElementById("lastModified").textContent =
-                `Last Modified: ${document.lastModified}`;
-        }
+        searchMessage.textContent =
+            `Age ${childAge} profile selected.`;
 
-    } catch (error) {
-        console.error("AJAX loading error:", error);
     }
-}
 
-// Load header and footer
-async function initializePage() {
-    await loadHTML("header", "ajax/header.html");
-    await loadHTML("footer", "ajax/footer.html");
-}
-initializePage();
+});

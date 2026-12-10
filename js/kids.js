@@ -8,16 +8,21 @@ import{
 const container = document.querySelector("#kids-movie-container");
 const message = document.querySelector("#kids-message");
 
+let kidsMoviesArray = [];
+
 //To display movies using callback
 function displayMovies(movies){
+
+    kidsMoviesArray = movies;
+
     container.innerHTML = "";
 
-    if (!movies.length) {
+    if (kidsMoviesArray.length === 0) {
         message.textContent = "No movies found.";
         return;
     }
 
-    message.textContent = "";
+    message.textContent = `Found ${kidsMoviesArray.length} movies.`;
 
     movies.forEach(movie => {
         //To create a new HTML card for the movie
@@ -60,31 +65,3 @@ document.querySelector("#kids-search-form").addEventListener("submit", event => 
     }
 
 });
-
-// To load header and footer using AJAX 
-function loadHTML(id, file) {
-    fetch(file)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error("Cannot find " + file);
-            }
-            return response.text();
-        })
-        .then( data => {
-            document.querySelector(`#${id}`).innerHTML = data;
-            if (id === "footer") {
-                document.querySelector("#currentYear").textContent =
-                    `© ${new Date().getFullYear()} Bruna Beck`;
-                document.querySelector("#lastModified").textContent =
-                    `Last Modified: ${document.lastModified}`;
-            }
-        })
-
-        .catch(error => {
-            console.error("AJAX loading error:", error);
-        });
-}
-
-//to load header and footer 
-loadHTML("header", "ajax/header.html");
-loadHTML("footer", "ajax/footer.html");
