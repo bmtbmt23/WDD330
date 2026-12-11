@@ -243,9 +243,7 @@ footer p {
   }
 }
 
-
-/* FAMILY MOVIE NIGHT - CONTINUOUS MOVIE ANIMATION */
-
+/*MOVIE*/
 .movies-section {
     overflow: hidden;
     background-color: var(--light-sage);
@@ -259,6 +257,8 @@ footer p {
     gap: 20px;
     width: max-content;
     animation: movieRolling 40s linear infinite;
+    background-color: var(--light-sage);
+
 }
 
 .movie-card {

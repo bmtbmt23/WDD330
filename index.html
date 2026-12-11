@@ -10,99 +10,94 @@
   <title>Movie Explorer | Discover Your Next Movie</title>
 
   <script type="module" src="js/main.js"></script>
-  <script type="module" src="../js/favorites.js"></script>
-  <script type="module" src="../js/pages.js"></script>
+  <script type="module" src="js/favorites.js"></script>
+  <script type="module" src="js/pages.js"></script>
 
   <meta property="og:title" content="Movie Explorer">
   <meta property="og:description" content="Discover your next family movie.">
   <meta property="og:image" content="images/logo.jpg">
   <meta property="og:url" content="https://bmtbmt23.github.io/WDD330/">
- 
- <link rel="stylesheet" href="css/styles.css">
+
+  <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/small.css">
   <link rel="stylesheet" href="css/large.css">
- <link rel="icon" type="image/jpg" href="../images/logo.jpeg">
-
-<link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+  <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
 </head>
 <body>
     <div id="header"></div> <!--Header to be loaded with AJAX-->
-   <main>
-    <section class="hero">
-      <h2>Family Movie Night Starts Here!</h2>
-      <p>
-        Find the perfect movie for your family.
-        Fun movies, happy memories!
-      </p>
 
-       <div id="movie-container" class="movie-container"></div>
-      <a href="#movies" class="button">Explore Movies</a>
-    </section>
-    <section class="age-selection">
-        
+    <main>
+      <section class="hero">
+        <h2>Family Movie Night Starts Here!</h2>
+        <p>
+          Find the perfect movie for your family.
+          Fun movies, happy memories!
+        </p>
+
+        <div id="hero-movie-container" class="movie-container"></div>
+        <a href="#movies" class="button">Explore Movies</a>
+      </section>
+
+      <section class="age-selection">
         <h2>Who Is Watching Today?</h2>
         <form id="age-form">
-        <label for="child-age">Select age:</label>
-        <select id="child-age" name="child-age">
-          <option value="">Choose an age</option>
-          <option value="3">3-5 years</option>
-          <option value="6">6-8 years</option>
-          <option value="9">9-12 years</option>
-          <option value="13">13-15 years</option>
-          <option value="16">16+ years</option>
-        </select>
-         <button type="submit">Find Movie</button>
+          <label for="child-age">Select age:</label>
+          <select id="child-age" name="child-age">
+            <option value="">Choose an age</option>
+            <option value="3">3-5 years</option>
+            <option value="6">6-8 years</option>
+            <option value="9">9-12 years</option>
+            <option value="13">13-15 years</option>
+            <option value="16">16+ years</option>
+          </select>
+          <button type="submit">Find Movie</button>
         </form>
       </section>
+
       <div id="movie-container2" class="movie-container home-movies"></div>
-    <section class="movie-search" id="movies">
+
+      <section class="movie-search" id="movies">
         <h2>Find Your Next Movie</h2>
         <form id="search-form">
-            <label for="search-input">Search by movie title:</label>
-            <input type="search" id="search-input" placeholder="Enter Movie Title..." required>
-            <button type="submit">Search Movies</button>
+          <label for="search-input">Search by movie title:</label>
+          <input type="search" id="search-input" placeholder="Enter Movie Title..." required>
+          <button type="submit">Search Movies</button>
         </form>
         <p id="search-message" aria-live="polite"></p>
-    </section>
-     <section class="categories">
+      </section>
+       <div id="movie-container" class="movie-container home-movies"></div>
+      <section class="categories">
+        <h2>Explore Movie Categories</h2>
 
-      <h2>Explore Movie Categories</h2>
+        <div class="category-list">
+          <button class="category-btn" data-genre="16">
+            Animation
+          </button>
 
-      <div class="category-list">
+          <button class="category-btn" data-genre="35">
+            Comedy
+          </button>
 
-        <button class="category-btn" data-genre="16">
-          Animation
-        </button>
+          <button class="category-btn" data-genre="12">
+            Adventure
+          </button>
 
-        <button class="category-btn" data-genre="35">
-          Comedy
-        </button>
+          <button class="category-btn" data-genre="14">
+            Fantasy
+          </button>
 
-        <button class="category-btn" data-genre="12">
-          Adventure
-        </button>
-
-        <button class="category-btn" data-genre="14">
-          Fantasy
-        </button>
-
-        <button class="category-btn" data-genre="10751">
-          Family
-        </button>
-      </div>
-    </section>
-    <section class="movies-section">
-      <h2>Perfect Popcorn Movies 🍿</h2>
-        <div id="movie-container" class="movie-container home-movies"></div>
-      <div id="movie-container" class="movie-container">
-      </div>
-    </section>
-    <section id="favorites">
-      <h2>Favorites Movies ❤️</h2>
-      <p>Save your favorites movies</p>
-      <a href="favorites.html" class="button">My Favorites</a>
-    </section>
+          <button class="category-btn" data-genre="10751">
+            Family
+          </button>
+        </div>
+      </section>
+      <section id="favorites">
+        <h2>Favorites Movies ❤️</h2>
+        <p>Save your favorites movies</p>
+        <a href="favorites.html" class="button">My Favorites</a>
+      </section>
     </main>
+
     <div id="footer"></div> <!--Footer to be loaded with AJAX-->
 </body>
 </html>

@@ -1,4 +1,3 @@
-
 import {
     getMovies,
     searchMovies,
@@ -15,13 +14,13 @@ const searchForm = document.querySelector("#search-form");
 const searchInput = document.querySelector("#search-input");
 const categoryButtons = document.querySelectorAll(".category-btn");
 
-// Using array to store movies information from the API 
+// Using array to store movies information from the API
 let moviesArray = [];
 
 function displayMovies(movies) {
 
-// To save API results 
-    moviesArray = movies; 
+    // To save API results
+    moviesArray = movies;
 
     movieContainer.innerHTML = "";
     heroMovieContainer.innerHTML = "";
@@ -29,6 +28,7 @@ function displayMovies(movies) {
 
     if (moviesArray.length === 0) {
         movieContainer.textContent = "No movies found.";
+        searchMessage.textContent = "No movies found.";
         return;
     }
 
@@ -77,7 +77,6 @@ function displayMovies(movies) {
 searchMessage.textContent = "Loading movies...";
 getMovies(displayMovies);
 
-
 // To search movies using callback
 searchForm.addEventListener("submit", event => {
 
@@ -101,11 +100,10 @@ categoryButtons.forEach(button => {
     });
 });
 
-
 const ageForm = document.querySelector("#age-form");
 
 ageForm.addEventListener("submit", event => {
-    
+
     event.preventDefault();
 
     const childAge = document.querySelector("#child-age").value;
@@ -116,7 +114,5 @@ ageForm.addEventListener("submit", event => {
 
         searchMessage.textContent =
             `Age ${childAge} profile selected.`;
-
     }
-
 });
