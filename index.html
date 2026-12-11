@@ -21,8 +21,9 @@
  <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/small.css">
   <link rel="stylesheet" href="css/large.css">
- <link rel="icon" type="image/jpg" href="images/logo.jpeg">
+ <link rel="icon" type="image/jpg" href="../images/logo.jpeg">
 
+<link rel="icon" type="image/jpeg" href="images/logo.jpeg">
 </head>
 <body>
     <div id="header"></div> <!--Header to be loaded with AJAX-->
@@ -33,6 +34,8 @@
         Find the perfect movie for your family.
         Fun movies, happy memories!
       </p>
+
+       <div id="movie-container" class="movie-container"></div>
       <a href="#movies" class="button">Explore Movies</a>
     </section>
     <section class="age-selection">
@@ -51,6 +54,7 @@
          <button type="submit">Find Movie</button>
         </form>
       </section>
+      <div id="movie-container2" class="movie-container home-movies"></div>
     <section class="movie-search" id="movies">
         <h2>Find Your Next Movie</h2>
         <form id="search-form">
@@ -89,6 +93,7 @@
     </section>
     <section class="movies-section">
       <h2>Perfect Popcorn Movies 🍿</h2>
+        <div id="movie-container" class="movie-container home-movies"></div>
       <div id="movie-container" class="movie-container">
       </div>
     </section>
