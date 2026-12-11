@@ -1,5 +1,5 @@
 //API Key
-export const TMDB_API_KEY = "YOUR_TMDB_API_KEY";
+export const TMDB_API_KEY = "c1594562e84bb46cb30f941397b715fb";
 export const OMDB_API_KEY = "YOUR_OMDB_API_KEY";
 
 

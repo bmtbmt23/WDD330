@@ -26,7 +26,12 @@ async function loadHTML(elementID, file) {
 
 // To Load header and footer 
 async function initializePage() {
-    await loadHTML("header", "ajax/header.html");
-    await loadHTML("footer", "ajax/footer.html");
+
+    const isPagesFolder = window.location.pathname.includes("/pages/");
+    const folderPath = isPagesFolder ? "../ajax/" : "ajax/";
+
+    await loadHTML("header", folderPath + "header.html");
+    await loadHTML("footer", folderPath + "footer.html");
 }
+
 initializePage();
